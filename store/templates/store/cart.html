@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #222;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        /* Container */
+        .container {
+            width: 85%;
+            margin: 20px auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Cart Items */
+        .cart-items {
+            flex: 2;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            display: flex;
+            gap: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .details {
+            flex: 1;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .plus { background: green; }
+        .minus { background: orange; }
+        .remove { background: red; }
+
+        /* Summary Box */
+        .summary {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            height: fit-content;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .checkout {
+            width: 100%;
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .checkout:hover {
+            background: darkgreen;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <h2>🛒 Your Cart</h2>
+    <div>
+        <a href="/">Home</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Cart Items -->
+    <div class="cart-items">
+
+        {% for item in items %}
+        <div class="card">
+
+            {% if item.product.image %}
+                <img src="{{ item.product.image.url }}">
+            {% else %}
+                <img src="https://via.placeholder.com/120">
+            {% endif %}
+
+            <div class="details">
+                <h3>{{ item.product.name }}</h3>
+                <p class="price">₹{{ item.product.price }}</p>
+
+                <p>
+                    Quantity:
+                    <a href="/increase/{{ item.id }}">
+                        <button class="btn plus">+</button>
+                    </a>
+
+                    <strong>{{ item.quantity }}</strong>
+
+                    <a href="/decrease/{{ item.id }}">
+                        <button class="btn minus">-</button>
+                    </a>
+                </p>
+
+                <p>
+                    Subtotal: ₹{{ item.product.price|floatformat:0|add:0|add:item.quantity }}
+                </p>
+
+                <a href="/remove/{{ item.id }}">
+                    <button class="btn remove">Remove</button>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+        <h2>Order Summary</h2>
+        <hr>
+
+        <p>Total Items: {{ items|length }}</p>
+        <h3>Total: ₹{{ total }}</h3>
+
+        <a href="/order/">
+            <button class="checkout">Place Order</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
